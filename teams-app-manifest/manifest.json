@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "YOUR-APP-ID-HERE",
+  "packageName": "com.nextcloud.teamsnotifier",
+  "developer": {
+    "name": "Your Company Name",
+    "websiteUrl": "https://yourcompany.com",
+    "privacyUrl": "https://yourcompany.com/privacy",
+    "termsOfUseUrl": "https://yourcompany.com/terms"
+  },
+  "name": {
+    "short": "Nextcloud Notifier",
+    "full": "Nextcloud Notifier for Microsoft Teams"
+  },
+  "description": {
+    "short": "Få notifieringar från Nextcloud direkt i Teams",
+    "full": "Nextcloud Notifier gör det möjligt att få notifieringar om händelser i Nextcloud direkt i Microsoft Teams. Koppla ditt Nextcloud-konto och välj vilka typer av händelser du vill bli notifierad om."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#0082C9",
+  "bots": [
+    {
+      "botId": "YOUR-APP-ID-HERE",
+      "scopes": [
+        "personal",
+        "team",
+        "groupChat"
+      ],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": [
+            "personal",
+            "team",
+            "groupChat"
+          ],
+          "commands": [
+            {
+              "title": "inställningar",
+              "description": "Visa och ändra notifieringsinställningar"
+            },
+            {
+              "title": "koppla",
+              "description": "Koppla ditt Nextcloud-konto"
+            },
+            {
+              "title": "koppla bort",
+              "description": "Ta bort Nextcloud-kopplingen"
+            },
+            {
+              "title": "hjälp",
+              "description": "Visa hjälp och kommandon"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "your-bot-url.azurewebsites.net",
+    "token.botframework.com"
+  ],
+  "webApplicationInfo": {
+    "id": "YOUR-APP-ID-HERE",
+    "resource": "api://your-bot-url.azurewebsites.net/YOUR-APP-ID-HERE"
+  }
+}
+
