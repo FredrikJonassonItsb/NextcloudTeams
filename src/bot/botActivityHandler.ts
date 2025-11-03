@@ -35,9 +35,11 @@ export class BotActivityHandler extends ActivityHandler {
         // Handle members added (when bot is added to conversation)
         this.onMembersAdded(async (context, next) => {
             const membersAdded = context.activity.membersAdded;
-            for (const member of membersAdded) {
-                if (member.id !== context.activity.recipient.id) {
-                    await this.handleWelcome(context);
+            if (membersAdded) {
+                for (const member of membersAdded) {
+                    if (member.id !== context.activity.recipient.id) {
+                        await this.handleWelcome(context);
+                    }
                 }
             }
             await next();

@@ -33,7 +33,7 @@ export class ConversationRepository {
             [userId]
         );
         
-        return result.rows.map(row => this.mapRowToConversation(row));
+        return result.rows.map((row: any) => this.mapRowToConversation(row));
     }
 
     async findByConversationId(conversationId: string): Promise<Conversation | null> {
@@ -55,7 +55,7 @@ export class ConversationRepository {
             [channelId]
         );
         
-        return result.rows.map(row => this.mapRowToConversation(row));
+        return result.rows.map((row: any) => this.mapRowToConversation(row));
     }
 
     private mapRowToConversation(row: any): Conversation {

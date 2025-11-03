@@ -118,7 +118,7 @@ export class UserRepository {
             'SELECT * FROM users WHERE nextcloud_server_url IS NOT NULL AND access_token_encrypted IS NOT NULL'
         );
         
-        return result.rows.map(row => this.mapRowToUser(row));
+        return result.rows.map((row: any) => this.mapRowToUser(row));
     }
 
     private mapRowToUser(row: any): User {
