@@ -61,7 +61,7 @@ server.get('/api/oauth/callback', async (req, res) => {
 });
 
 // Health check endpoint
-server.get('/api/health', (req, res) => {
+server.get('/api/health', async (req, res) => {
     res.send(200, { status: 'ok' });
 });
 
@@ -80,7 +80,7 @@ async function startServer() {
         }
 
         // Start server
-        const port = process.env.BOT_PORT || 3978;
+        const port = process.env.BOT_PORT || 3000;
         server.listen(port, () => {
             logger.info(`Server listening on port ${port}`);
         });
